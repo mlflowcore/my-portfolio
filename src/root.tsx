@@ -4,7 +4,6 @@ import { ErrorBoundary } from '@/components/ErrorBoundary'
 
 // Lazy load components that are not immediately visible
 const HeroSection = lazy(() => import('@/components/HeroSection'))
-const AboutSection = lazy(() => import('@/components/AboutSection'))
 const ProjectsSection = lazy(() => import('@/components/ProjectsSection'))
 const SkillsSection = lazy(() => import('@/components/SkillsSection'))
 const ContactSection = lazy(() => import('@/components/ContactSection'))
@@ -25,9 +24,7 @@ export default function App() {
             <HeroSection />
           </Suspense>
           
-          <Suspense fallback={<LoadingScreen />}>
-            <AboutSection />
-          </Suspense>
+          {/* About section temporarily hidden as requested. */}
           
           <Suspense fallback={<LoadingScreen />}>
             <ProjectsSection />
@@ -45,5 +42,4 @@ export default function App() {
     </ErrorBoundary>
   )
 }
-
 

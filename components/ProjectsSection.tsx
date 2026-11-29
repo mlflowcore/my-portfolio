@@ -1,142 +1,191 @@
-import React, { FC } from "react";
-import { motion } from "framer-motion";
-import { FaGithub } from "react-icons/fa";
+import { useState, type KeyboardEvent } from "react";
+import { MotionConfig, motion } from "framer-motion";
+import ActionButton from "@/components/ui/ActionButton";
 
-interface ProjectInterface {
-  id: number;
+type Project = {
   title: string;
+  type: string;
   description: string;
-  previewLink?: string;
-  githubLink?: string;
-  techStack?: string[];
-}
+  stack: string[];
+  href?: string;
+  buttonLabel?: string;
+};
 
-const projects: ProjectInterface[] = [
+const projects: Project[] = [
   {
-    id: 1,
+    title: "Avant Garde Solutions",
+    type: "Client website and CMS · AI Engineer Intern",
+    description:
+      "Company website, admin dashboard and REST API for a market research company in Nepal. I owned the backend, led the development team and built a section-based CMS with secure authentication and SEO/GEO support.",
+    stack: ["Next.js", "Express", "PostgreSQL", "Prisma", "TipTap", "Docker"],
+    // Add the live website URL here if the company allows it
+    href: "",
+    buttonLabel: "Visit website",
+  },
+  {
     title: "Multistack Hire",
+    type: "Recruitment platform · Machine learning",
     description:
       "Full-stack recruitment platform that ranks candidates on GitHub activity, LeetCode performance, and resume data through a trained XGBoost model, replacing subjective CV screening.",
-    githubLink: "https://github.com/DSxManash/multistack-hire",
-    techStack: ["FastAPI", "React.js", "PostgreSQL", "SQLAlchemy", "XGBoost", "MinIO", "pdfplumber", "Tailwind CSS"],
+    stack: ["FastAPI", "React.js", "PostgreSQL", "SQLAlchemy", "XGBoost", "MinIO", "pdfplumber", "Tailwind CSS"],
+    href: "https://github.com/DSxManash/multistack-hire",
   },
   {
-    id: 2,
     title: "NutriApp",
+    type: "Web application · AI-powered Application",
     description:
       "A web application that generates personalized meal plans using user health data.",
-    githubLink: "https://github.com/chhatraraj/-nutriai-mvp",
-    techStack: ["React", "Node.js", "Express.js", "PostgreSQL", "Gemini AI API", "Tailwind CSS"],
+    stack: ["React", "Node.js", "Express.js", "PostgreSQL", "Gemini AI API", "Tailwind CSS"],
+    href: "https://github.com/chhatraraj/-nutriai-mvp",
   },
   {
-    id: 3,
     title: "Restaurant Management System",
+    type: "Operations platform · Real-time",
     description:
       "A restaurant management system with real-time analytics, inventory management, and order processing.",
-    githubLink: "https://github.com/chhatraraj/resturant-system",
-    techStack: ["Node.js", "React.js", "PostgreSQL", "Prisma ORM", "Socket.io", "Tailwind CSS"],
+    stack: ["Node.js", "React.js", "PostgreSQL", "Prisma ORM", "Socket.io", "Tailwind CSS"],
+    href: "https://github.com/chhatraraj/resturant-system",
   },
 ];
 
-const ProjectRow: FC<{ project: ProjectInterface; index: number; total: number }> = ({
-  project,
-  index,
-  total,
-}) => {
-  const num = String(index + 1).padStart(2, "0");
-  const totalStr = String(total).padStart(2, "0");
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.4, ease: "easeOut", delay: index * 0.05 }}
-      className="group relative border-t border-white/10 py-10 md:py-12 first:border-t-0 transition-colors duration-300 hover:bg-white/[0.03] rounded-lg"
-    >
-      {/* Accent bar that grows in on hover */}
-      <div className="absolute left-0 top-0 bottom-0 w-px bg-orange-400 scale-y-0 group-hover:scale-y-100 origin-top transition-transform duration-300" />
-
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start px-4 md:px-6">
-        {/* Index */}
-        <div className="md:col-span-1">
-          <span className="text-sm font-light tracking-widest text-gray-600 transition-colors duration-300 group-hover:text-orange-400">
-            {num}
-            <span className="text-gray-700">/{totalStr}</span>
-          </span>
-        </div>
-
-        {/* Title + description */}
-        <div className="md:col-span-6">
-          <h3 className="text-xl md:text-2xl font-light tracking-tight text-white mb-2 transition-colors duration-300 group-hover:text-orange-400">
-            {project.title}
-          </h3>
-          <p className="text-gray-400 text-sm font-light leading-relaxed max-w-md">
-            {project.description}
-          </p>
-        </div>
-
-        {/* Tech stack */}
-        <div className="md:col-span-4">
-          <div className="flex flex-wrap gap-2">
-            {project.techStack?.map((tech, i) => (
-              <span
-                key={i}
-                className="text-xs font-light text-gray-500 border border-white/10 rounded px-2 py-1 transition-colors duration-300 group-hover:border-orange-400/30 group-hover:text-gray-300"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Link */}
-        <div className="md:col-span-1 flex md:justify-end">
-          {project.githubLink && (
-            <a
-              href={project.githubLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`View ${project.title} source on GitHub`}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/15 text-gray-500 transition-all duration-300 hover:scale-110 hover:border-orange-400 hover:text-orange-400 group-hover:border-white/30 group-hover:text-gray-300"
-            >
-              <FaGithub className="w-4 h-4" />
-            </a>
-          )}
-        </div>
-      </div>
-    </motion.div>
-  );
-};
+const eyebrow = "font-mono text-[11px] uppercase tracking-[0.18em]";
+const pad = (n: number) => String(n).padStart(2, "0");
 
 const ProjectsSection = () => {
-  return (
-    <section id="projects" className="w-full bg-black text-white py-20 md:py-28 relative overflow-hidden">
-      <div className="container mx-auto px-6 md:px-8 max-w-5xl relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-150px" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="mb-14 md:mb-16 max-w-xl"
-        >
-          <div className="text-gray-600 text-sm font-light tracking-widest mb-3">03</div>
-          <div className="w-32 h-0.5 bg-gradient-to-r from-orange-400 to-transparent mb-6" />
-          <h2 className="text-3xl md:text-4xl font-light tracking-tight mb-4">
-            Selected work
-          </h2>
-          <p className="text-gray-400 text-base font-light leading-relaxed">
-            A few projects across full-stack development and machine learning that I&apos;ve worked on.
-          </p>
-        </motion.div>
+  const [active, setActive] = useState(0);
 
-        <div>
-          {projects.map((project, i) => (
-            <ProjectRow key={project.id} project={project} index={i} total={projects.length} />
-          ))}
-        </div>
-      </div>
-    </section>
+  // Arrow keys move between projects
+  const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = (index + step + projects.length) % projects.length;
+    setActive(next);
+    document.getElementById(`project-tab-${next}`)?.focus();
+  };
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <section
+        id="projects"
+        className="bg-[#080808] px-6 py-24 text-white sm:px-10 lg:px-14 lg:py-32"
+      >
+        <motion.div
+          className="mx-auto max-w-7xl"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        >
+          <header className="mb-14">
+            <p className={`${eyebrow} flex items-center gap-3 text-gray-400`}>
+              <span aria-hidden="true" className="h-px w-8 bg-orange-400" />
+              Projects
+            </p>
+            <h2 className="mt-5 text-3xl font-light tracking-tight sm:text-4xl">
+              Selected <span className="text-orange-400">work</span>
+            </h2>
+          </header>
+
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            {/* Project selector */}
+            <div
+              role="tablist"
+              aria-label="Projects"
+              aria-orientation="vertical"
+              className="self-start border-t border-white/10"
+            >
+              {projects.map((project, index) => {
+                const isActive = index === active;
+
+                return (
+                  <button
+                    key={project.title}
+                    id={`project-tab-${index}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls={`project-panel-${index}`}
+                    tabIndex={isActive ? 0 : -1}
+                    onClick={() => setActive(index)}
+                    onKeyDown={(e) => handleKeyDown(e, index)}
+                    className={`relative flex w-full items-center gap-5 border-b border-white/10 py-5 pl-5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-400 ${
+                      isActive ? "text-white" : "text-gray-500 hover:text-gray-200"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="project-marker"
+                        aria-hidden="true"
+                        className="absolute inset-y-0 left-0 w-0.5 bg-orange-400"
+                        transition={{ type: "spring", stiffness: 400, damping: 35 }}
+                      />
+                    )}
+                    <span className={`font-mono text-xs ${isActive ? "text-orange-400" : ""}`}>
+                      {pad(index + 1)}
+                    </span>
+                    <span className="text-base font-light sm:text-lg">{project.title}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Details: panels share one cell so the height never jumps */}
+            <div className="grid">
+              {projects.map((project, index) => {
+                const isActive = index === active;
+
+                return (
+                  <motion.div
+                    key={project.title}
+                    id={`project-panel-${index}`}
+                    role="tabpanel"
+                    aria-labelledby={`project-tab-${index}`}
+                    className={`flex flex-col items-start [grid-area:1/1] ${
+                      isActive ? "visible" : "invisible"
+                    }`}
+                    initial={false}
+                    animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 12 }}
+                    transition={{ duration: 0.35, ease: "easeOut" }}
+                  >
+                    <p className={`${eyebrow} text-orange-400`}>{project.type}</p>
+                    <h3 className="mt-4 text-2xl font-light tracking-tight sm:text-4xl">
+                      {project.title}
+                    </h3>
+                    <p className="mt-5 max-w-2xl text-sm font-light leading-7 text-gray-400 sm:text-base sm:leading-8">
+                      {project.description}
+                    </p>
+
+                    <p className={`${eyebrow} mt-10 text-gray-500`}>Built with</p>
+                    <ul className="mt-4 grid w-full grid-cols-2 gap-x-6 sm:grid-cols-3">
+                      {project.stack.map((tool) => (
+                        <li
+                          key={tool}
+                          className="border-t border-white/10 py-3 text-sm font-light text-gray-300"
+                        >
+                          {tool}
+                        </li>
+                      ))}
+                    </ul>
+
+                    {project.href && (
+                      <div className="mt-8">
+                        <ActionButton
+                          href={project.href}
+                          label={project.buttonLabel ?? "Source code"}
+                          ariaLabel={`${project.buttonLabel ?? "Source code"}: ${project.title}`}
+                          variant="secondary"
+                        />
+                      </div>
+                    )}
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </motion.div>
+      </section>
+    </MotionConfig>
   );
 };
 

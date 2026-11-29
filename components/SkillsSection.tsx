@@ -1,176 +1,113 @@
-import React from "react";
 import { motion } from "framer-motion";
 
 const skillsData = [
   {
-    category: "LANGUAGES",
-    items: ["Python", "JavaScript", "TypeScript",  "SQL", ]
+    category: "Languages",
+    items: ["Python", "JavaScript", "TypeScript", "SQL"],
   },
-   {
-    category: "BACKEND",
-    items: ["Node.js", "Flask", "FastApi", "PostgreSQL"]
-  },
-   {
-    category: "Frontend ",
-    items: ["React", "Next.js", "Shadcn", "Tailwind CSS"]
-  },
-  // {
-  //   category: "LLM FRAMEWORKS", 
-  //   items: ["LangChain", "LlamaIndex", "OpenAI API", "Hugging Face", "Anthropic Claude"]
-  // },
-  // {
-  //   category: "MODELS",
-  //   items: ["GPT-4", "Claude", "Llama 2", "Mistral", "Gemini" ]
-  // },
-  // {
-  //   category: "VECTOR DBS",
-  //   items: ["Pinecone", "Chroma", "Weaviate", "FAISS", "Milvus"]
-  // },
   {
-    category: "INFRASTRUCTURE",
-    items: ["Docker", "Nginx",  "Vercel" , "Render"]
+    category: "Backend",
+    items: ["Node.js", "Flask", "FastAPI", "PostgreSQL"],
   },
- 
+  {
+    category: "Frontend",
+    items: ["React", "Next.js", "shadcn/ui", "Tailwind CSS"],
+  },
+  {
+    category: "Infrastructure",
+    items: ["Docker", "Nginx", "Vercel", "Render"],
+  },
 ];
 
+const SkillsSection = () => (
+  <section
+    id="skills"
+    className="relative w-full overflow-hidden bg-[#080808] py-20 text-white sm:py-24"
+  >
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:72px_72px]"
+    />
 
-const SkillsSection = () => {
-  return (
-    <section
-      id="skills"
-      className="w-full py-16 md:py-24 lg:py-32 bg-[#0a0a0a] text-white relative overflow-hidden"
-    >
-    
-      <div 
-        className="absolute inset-0 opacity-5"
-        style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-                           linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)`,
-          backgroundSize: '50px 50px'
-        }}
-      />
+    <div className="container relative z-10 mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
+      <motion.header
+        className="mb-12 max-w-2xl sm:mb-14"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      >
+        <div className="mb-4 flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-gray-500 sm:text-xs">
+          <span className="h-px w-8 bg-orange-400" />
+          <span>04</span>
+          <span className="text-gray-700">/</span>
+          <span>TECHNICAL TOOLKIT</span>
+        </div>
+        <h2 className="mb-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          What I work with
+        </h2>
+        <p className="max-w-xl text-sm leading-7 text-gray-400 sm:text-base">
+          A practical toolkit for building reliable backend systems and
+          polished web experiences.
+        </p>
+      </motion.header>
 
-      <div className="container mx-auto px-6 relative z-10">
-        {/* Gallery Number Indicator */}
-        <motion.div 
-          className="text-gray-600 text-sm font-light tracking-widest mb-4"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2, duration: 0.8 }}
-        >
-          04
-        </motion.div>
-        
-        {/* Divider Line */}
-        <motion.div
-          className="w-32 h-0.5 bg-gradient-to-r from-transparent via-orange-400 to-transparent mb-6"
-          initial={{ width: 0 }}
-          whileInView={{ width: "8rem" }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-        />
-        
-        {/* Technical Toolkit - Left aligned with animation */}
-        <div className="mb-12">
+      <div className="grid grid-cols-1 gap-x-10 border-y border-white/10 py-3 sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-4 lg:gap-x-10">
+        {skillsData.map((group, groupIndex) => (
           <motion.div
-            initial={{ opacity: 0, x: -100 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className="text-left"
+            key={group.category}
+            className="group min-w-0 py-6"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{
+              duration: 0.45,
+              ease: "easeOut",
+              delay: groupIndex * 0.08,
+            }}
           >
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
-              <span className="bg-gradient-to-r from-orange-300 via-red-500 to-purple-500 bg-clip-text text-transparent animate-pulse">
-                ENGINEERING ARSENAL
+            <div className="mb-4 flex items-center gap-3">
+              <span className="font-mono text-[10px] tracking-wider text-orange-400/80">
+                0{groupIndex + 1}
               </span>
-             
-            </h2>
-          </motion.div>
-
-          {/* Skills Categories Grid*/}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
-            {skillsData.map((category, categoryIndex) => (
-              <motion.div
-                key={category.category}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ 
-                  delay: categoryIndex * 0.1, 
-                  duration: 0.6,
-                  ease: "easeOut"
-                }}
-                className="space-y-3"
-              >
-                {/* Category Title - Orange color  */}
-                <h3 className="text-lg font-bold text-orange-400 uppercase tracking-wider">
-                  {category.category}
-                </h3>
-                
-                {/* Skills List */}
-                <div className="space-y-2">
-                  {category.items.map((item, itemIndex) => (
-                    <motion.div
-                      key={item}
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      transition={{ 
-                        delay: categoryIndex * 0.1 + itemIndex * 0.05, 
-                        duration: 0.4 
-                      }}
-                      className="text-white text-sm hover:text-gray-300 transition-colors duration-200"
-                    >
-                      {item}
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* Engineering Philosophy - Left aligned with same animation */}
-        <div className="mt-20">
-          <motion.div
-            initial={{ opacity: 0, x: -100 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className="text-left mb-8"
-          >
-            <h2 className="text-[5px] md:text-xs font-bold tracking-wider uppercase whitespace-nowrap">
-  <span className="bg-gradient-to-r from-orange-300 via-red-500 to-purple-500 bg-clip-text text-transparent">
-  Development Philosophy
-  </span>
-  
-</h2>
-
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="max-w-4xl"
-          >
-            {/* <h3 className="text-xl md:text-2xl font-bold text-white mb-6">
-              What Drives My Engineering Approach ? 
-            </h3> */}
-            
-            <div className="text-gray-500 space-y-3 text-base leading-relaxed">
-              <p>
-                I design systems with a foundation-first approach building robust backend architectures that scales efficiently and maintain data integrity under load. My philosophy centers on clean code principles, comprehensive testing, and designing for failure scenarios.
-              </p>
-              <p>
-                Performance optimization drives my development decisions. I implement efficient algorithms, optimize database queries, and leverage caching strategies to ensure sub-second response times. Security is woven into every layer, from input validation to encrypted data persistence.
-              </p>
-              <p>
-                I embrace modern development practices: containerized deployments, CI/CD pipelines, and infrastructure as code. My code is documented, tested, and maintainable built for teams to collaborate effectively and for systems to evolve gracefully over time.
-              </p>
+              <h3 className="text-sm font-medium tracking-wide text-white">
+                {group.category}
+              </h3>
             </div>
+            <div className="mb-4 h-px w-8 bg-white/15 transition-all duration-300 group-hover:w-12 group-hover:bg-orange-400/70" />
+            <ul className="flex flex-col gap-2">
+              {group.items.map((skill) => (
+                <li
+                  key={skill}
+                  className="text-sm leading-6 text-gray-400 transition-colors duration-200 hover:text-white"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
           </motion.div>
-        </div>
+        ))}
       </div>
-    </section>
-  );
-};
+
+      <motion.div
+        className="mt-14 max-w-3xl sm:mt-16"
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      >
+        <div className="mb-4 font-mono text-[10px] tracking-[0.2em] text-orange-500 sm:text-xs">
+          ENGINEERING APPROACH
+        </div>
+        <p className="text-sm leading-7 text-gray-400 sm:text-base sm:leading-8">
+        
+          I engineer systems from the foundation focusing on scalable backend architecture, strict data integrity, clear APIs, reliable data flows, and maintainable
+          architecture
+          and fault-tolerant design backed by clean code and thorough testing.
+        </p>
+      </motion.div>
+    </div>
+  </section>
+);
 
 export default SkillsSection;

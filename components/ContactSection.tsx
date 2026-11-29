@@ -1,217 +1,164 @@
-import { useRef, useState } from 'react';
-import emailjs from '@emailjs/browser';
-import { toast } from 'sonner';
-import { FaEnvelope, FaUser, FaPaperPlane, FaGithub, FaLinkedin } from 'react-icons/fa';
-import { motion } from 'framer-motion';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Button } from '@/components/ui/button';
+import { useEffect, useState } from "react";
+import { MotionConfig, motion } from "framer-motion";
+import { FaGithub, FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 
+const EMAIL = "chhatraneupane999@gmail.com";
+const WHATSAPP_NUMBER = "9779860467878";
+
+const BOOKING_URL = "";
+
+const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  "Hi Chhatra, I found your portfolio and would like to connect.",
+)}`;
+
+const socials = [
+  { label: "WhatsApp", handle: "Quick chat or Schedule a Call. ", href: whatsappUrl, Icon: FaWhatsapp },
+  // {
+  //   label: "GitHub",
+  //   handle: "@chhatraraj",
+  //   href: "https://github.com/chhatraraj",
+  //   Icon: FaGithub,
+  // },
+  // {
+  //   label: "LinkedIn",
+  //   handle: "Chhatra Neupane",
+  //   href: "https://www.linkedin.com/in/chhatra-neupane-95476b296",
+  //   Icon: FaLinkedinIn,
+  // },
+  {
+    label: "Instagram",
+    handle: "click here to connect in person, Thanks!",
+    href: "https://www.instagram.com/chhatra_neupane09",
+    Icon: FaInstagram,
+  },
+];
+
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400";
+
+const button = `inline-flex h-10 items-center justify-center rounded-full px-5 text-xs transition-colors duration-300 ${focusRing}`;
+
+const footerText =
+  "font-sans text-xs font-light leading-5 tracking-wide text-gray-500";
 
 export default function ContactWithFooter() {
-  const form = useRef<HTMLFormElement>(null);
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
+  const [copied, setCopied] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
 
-    if (!name || !email || !message) {
-      toast.error('Please fill in all fields.', {
-        position: 'top-center',
-        style: {
-          backgroundColor: 'black',
-          color: '#ffffff',
-          fontWeight: 'bold',
-          borderRadius: '8px',
-          fontSize: '12px',
-        },
-      });
-      return;
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
     }
-
-    if (!form.current) {
-      toast.error('Form not available', {
-        position: 'top-center',
-      });
-      return;
-    }
-
-    emailjs
-      .sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        form.current,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      )
-      .then(() => {
-        toast.success('Message sent successfully!', {
-          position: 'top-center',
-          style: {
-            backgroundColor: 'gray',
-            color: '#ffffff',
-            fontWeight: 'bold',
-            borderRadius: '8px',
-          },
-        });
-        setName('');
-        setEmail('');
-        setMessage('');
-      })
-      .catch((error) => {
-        console.error(error.text);
-        toast.error('Failed to send message.', {
-          position: 'top-center',
-          style: {
-            backgroundColor: 'gray',
-            color: '#ffffff',
-            fontWeight: 'bold',
-            borderRadius: '8px',
-          },
-        });
-      });
   };
 
   return (
-    <>
-      <section id="contact" className="w-full py-16 md:py-24 lg:py-32 bg-black text-white">
-        <div className="container max-w-7xl mx-auto px-4 md:px-8 grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left: Form Section */}
-          <div>
-            {/* Gallery Number Indicator */}
-            <motion.div 
-              className="text-gray-600 text-sm font-light tracking-widest mb-4"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2, duration: 0.8 }}
-            >
-              05
-            </motion.div>
-            
-            {/* Divider Line */}
-            <motion.div
-              className="w-32 h-0.5 bg-gradient-to-r from-transparent via-orange-400 to-transparent mb-6"
-              initial={{ width: 0 }}
-              whileInView={{ width: "8rem" }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-            />
-            
-            <div className="mb-4">
-              <motion.h2 
-                className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-red-700 to-gray-300 text-transparent bg-clip-text"
-                initial={{ opacity: 0, x: -100 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 1, ease: "easeOut" }}
+    <MotionConfig reducedMotion="user">
+      <section
+        id="contact"
+        className="bg-[#080808] px-6 pb-6 pt-24 font-sans text-white sm:px-10 lg:px-14 lg:pt-32"
+      >
+        <motion.div
+          className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-24"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+        >
+          {/* Message */}
+          <div className="flex flex-col items-start">
+            <h2 className="text-3xl font-light leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+              Let&apos;s connect and
+              <span className="block text-orange-400">build something solid.</span>
+            </h2>
+
+            <p className="mt-6 max-w-md text-sm font-light leading-7 text-gray-400">
+              Have a role, an idea or an engineering problem to discuss? I&apos;d
+              be glad to hear from you.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={`mailto:${EMAIL}`}
+                className={`${button} bg-white text-black hover:bg-orange-100`}
               >
-                Let's Build Together
-              </motion.h2>
-              <div className="flex items-center gap-2 mb-4">
-                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-                <span className="text-sm text-gray-400 font-mono">Available for projects</span>
-              </div>
-              <p className="text-gray-300 text-sm md:text-base leading-relaxed">
-                Transform your ideas into powerful backend solutions. 
-                From APIs to ML integration, I deliver production-ready code that scales.
-              </p>
+                Send an email
+              </a>
+              {/* <a
+                href={BOOKING_URL || whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${button} border border-white/15 text-white hover:border-white/40`}
+              >
+                {BOOKING_URL ? "Schedule a call" : "Message on WhatsApp"}
+              </a> */}
             </div>
 
+            <button
+              type="button"
+              onClick={copyEmail}
+              className={`mt-5 flex flex-wrap items-center gap-3 py-2 text-left text-xs font-light tracking-wide text-gray-500 transition-colors hover:text-white ${focusRing}`}
+            >
+              <span className="break-all">{EMAIL}</span>
+              <span aria-live="polite" className="text-orange-400">
+                {copied ? "Copied ✓" : "Copy"}
+              </span>
+            </button>
           </div>
 
-          {/* Right: Professional Contact Component */}
-          <div className="flex flex-col items-start space-y-11 space-x-24">
-            {/* Professional Message */}
-            <div className="space-y-4">
-              <p className="text-sm text-neutral-500 font-mono leading-relaxed max-w-sm">
-               Obsessed with building things that think - from intelligent backends to AI-driven interfaces that actually ship.
-              </p>
-            </div>
-
-            {/* Social Links Grid */}
-            <div className="grid grid-cols-3 gap-3 max-w-sm">
-              {[
-                {
-                  label: "Email",
-                  href: "mailto:chhatraneupane999@gmail.com",
-                  icon: <FaEnvelope className="w-4 h-4 text-red-500" />,
-                  hoverBorder: "hover:border-red-800",
-                },
-                {
-                  label: "GitHub",
-                  href: "https://github.com/chhatraraj",
-                  icon: <FaGithub className="w-4 h-4 text-slate-400" />,
-                  hoverBorder: "hover:border-blue-800",
-                },
-                {
-                  label: "LinkedIn",
-                  href: "https://www.linkedin.com/in/chhatra-neupane-95476b296",
-                  icon: <FaLinkedin className="w-4 h-4 text-sky-400" />,
-                  hoverBorder: "hover:border-green-800",
-                },
-              ].map(({ label, href, icon, hoverBorder }) => (
+          {/* Social links */}
+          <ul className="w-full divide-y divide-[#1f1f1f] self-center lg:max-w-sm lg:justify-self-end">
+            {socials.map(({ label, handle, href, Icon }) => (
+              <li key={label} className="border-[#1f1f1f]">
                 <a
-                  key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`
-                    group flex items-center gap-3 px-4 py-3.5
-                    border border-neutral-800 bg-neutral-950
-                    font-mono text-xs text-neutral-400
-                    hover:text-white hover:bg-neutral-900
-                    ${hoverBorder}
-                    transition-all duration-200
-                  `}
+                  className={`group flex items-center gap-4 py-4 ${focusRing}`}
                 >
-                  {icon}
-                  <span>{label}</span>
-                  <span className="ml-auto text-neutral-600 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-200 text-[10px]">
+                  <Icon
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-gray-500 transition-colors group-hover:text-orange-400"
+                  />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm text-gray-200 transition-colors group-hover:text-white">
+                      {label}
+                    </span>
+                    <span className="mt-0.5 block truncate text-xs font-light text-gray-500">
+                      {handle}
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="text-sm text-gray-600 transition-all duration-300 group-hover:text-orange-400 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+                  >
                     ↗
                   </span>
                 </a>
-              ))}
-            </div>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
 
-            {/* Professional Info for Upwork Clients */}
-           
-              {/* <p className="text-lg font-semibold text-white mb-3">
-                Ready to build something amazing?
-              </p>
-              <p className="text-sm text-gray-300 mb-4">
-                Specialized in backend development and AI powered solutions. 
-                Delivering secure, clean, and scalable code that powers real-world applications.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full font-mono">
-                  Available Now
-                </span>
-                <span className="px-3 py-1 bg-green-500/20 text-green-400 text-xs rounded-full font-mono">
-                  Quick Response
-                </span>
-                <span className="px-3 py-1 bg-purple-500/20 text-purple-400 text-xs rounded-full font-mono">
-                  Quality Code
-                </span>
-              </div> */}
-            
-          </div>
-        </div>
+        <footer className="mx-auto mt-24 flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-[#1f1f1f] pt-6">
+          <span className={footerText}>
+            © {new Date().getFullYear()} Chhatra Raj Neupane. All rights reserved.
+          </span>
+          <a
+            href="#home"
+            className={`${footerText} py-2 transition-colors hover:text-orange-400 ${focusRing}`}
+          >
+            Back to top <span aria-hidden="true">↑</span>
+          </a>
+        </footer>
       </section>
-
-  <footer className="w-full bg-black border-t border-white/10 py-8">
-  <div className="container mx-auto px-6 flex flex-col sm:flex-row items-center justify-center gap-4">
-    <p className="text-[11px] text-gray-500 font-light tracking-wide">
-      © {new Date().getFullYear()} Chhatra Neupane. All rights reserved.
-    </p>
-     <button
-    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-    className="text-[13px] text-gray-500 font-light tracking-wide transition-colors duration-300 hover:text-orange-400 px-49"
-  >
-    Back to top
-  </button>
-  </div>
-</footer>
-    </>
+    </MotionConfig>
   );
 }

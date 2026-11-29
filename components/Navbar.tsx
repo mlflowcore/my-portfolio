@@ -42,7 +42,7 @@ export default function Navbar() {
       
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex items-center h-16">
-          {/* Logo / Brand - learner - Left Side */}
+          {/* Logo / Brand - Left Side */}
           <motion.a 
             href="#home" 
             className="flex items-center group"
@@ -63,9 +63,9 @@ export default function Navbar() {
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.1, duration: 0.3 }}
-              className="ml-3 text-white font-semibold hidden sm:block"
+              className="ml-3 hidden font-mono text-sm font-medium tracking-[0.12em] text-white sm:block"
             >
-              learner .
+              chhatra.neupane<span className="text-orange-400">.</span>
             </motion.span>
           </motion.a>
         </div>
