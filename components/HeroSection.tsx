@@ -231,7 +231,7 @@ const HeroSection = () => (
           aria-label="Main sections"
           className="flex flex-wrap gap-x-6 gap-y-2 pt-2 font-mono text-[10px] tracking-[0.15em] text-gray-500 sm:text-xs"
         >
-          {["about", "projects", "skills", "contact"].map((section) => (
+          {[ "projects", "skills", "contact"].map((section) => (
             <a
               key={section}
               className="py-1.5 uppercase transition-colors hover:text-orange-300"

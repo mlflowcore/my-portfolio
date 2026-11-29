@@ -13,7 +13,7 @@ type Project = {
 
 const projects: Project[] = [
   {
-    title: "Avant Garde Solutions",
+    title: "Company Website & CMS",
     type: "Client website and CMS · AI Engineer Intern",
     description:
       "Company website, admin dashboard and REST API for a market research company in Nepal. I owned the backend, led the development team and built a section-based CMS with secure authentication and SEO/GEO support.",
