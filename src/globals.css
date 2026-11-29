@@ -970,3 +970,7 @@ html {
 
 }
 
+html,
+body {
+  background-color: #080808;
+}

@@ -24,13 +24,11 @@ export default function Navbar() {
   };
 
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled 
-          ? "bg-[#050505]/95 backdrop-blur-lg border-b border-white/10" 
-          : "bg-transparent"
-      }`}
-    >
+    <header
+  className={`fixed top-0 left-0 right-0 z-50 border-b bg-[#080808] transition-colors duration-500 ${
+    isScrolled ? "border-white/10" : "border-transparent"
+  }`}
+>
       {/* Film grain overlay */}
       <div 
         className="absolute inset-0 opacity-10 pointer-events-none"
@@ -45,7 +43,7 @@ export default function Navbar() {
           {/* Logo / Brand - Left Side */}
           <motion.a 
             href="#home" 
-            className="flex items-center group"
+            className="absolute inset-0 bg-gradient-to-r from-[#080808] via-orange-400 to-[#080808] rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500"
             onClick={handleNavClick}
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.2 }}
