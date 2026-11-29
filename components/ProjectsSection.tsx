@@ -157,11 +157,11 @@ const ProjectsSection = () => {
                     </p>
 
                     <p className={`${eyebrow} mt-10 text-gray-500`}>Built with</p>
-                    <ul className="mt-4 grid w-full grid-cols-2 gap-x-6 sm:grid-cols-3">
+                    <ul className="mt-4 flex w-full flex-wrap gap-x-6 gap-y-2 sm:gap-x-8">
                       {project.stack.map((tool) => (
                         <li
                           key={tool}
-                          className="border-t border-white/10 py-3 text-sm font-light text-gray-300"
+                          className="text-sm font-light text-gray-300"
                         >
                           {tool}
                         </li>

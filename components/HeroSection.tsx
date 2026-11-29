@@ -1,42 +1,6 @@
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-const scrambleCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%";
-
-const ScrambleText = ({ text }: { text: string }) => {
-  const [displayText, setDisplayText] = useState(() =>
-    text.replace(/[A-Z]/g, "0"),
-  );
-
-  useEffect(() => {
-    let resolvedCharacters = 0;
-    const interval = window.setInterval(() => {
-      resolvedCharacters += 1;
-      setDisplayText(
-        text
-          .split("")
-          .map((character, index) => {
-            if (character === " " || index < resolvedCharacters) {
-              return character;
-            }
-
-            return scrambleCharacters[
-              Math.floor(Math.random() * scrambleCharacters.length)
-            ];
-          })
-          .join(""),
-      );
-
-      if (resolvedCharacters >= text.length) {
-        window.clearInterval(interval);
-      }
-    }, 65);
-
-    return () => window.clearInterval(interval);
-  }, [text]);
-
-  return <>{displayText}</>;
-};
+import AnimatedName from "@/components/ui/AnimatedName";
 
 const AnimatedButtonLabel = ({ text }: { text: string }) => (
   <motion.span
@@ -65,27 +29,6 @@ const AnimatedButtonLabel = ({ text }: { text: string }) => (
   </motion.span>
 );
 
-const nameVariants = {
-  hidden: {
-    opacity: 0,
-    y: 38,
-    rotateX: -75,
-    filter: "blur(12px)",
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    rotateX: 0,
-    filter: "blur(0px)",
-    transition: {
-      type: "spring" as const,
-      stiffness: 120,
-      damping: 14,
-      mass: 0.8,
-    },
-  },
-};
-
 const HeroSection = () => (
   <section
     id="home"
@@ -93,14 +36,14 @@ const HeroSection = () => (
   >
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_48%,rgba(249,115,22,0.1),transparent_38%),linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:auto,72px_72px,72px_72px]"
+      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_48%,rgba(249,115,22,0.14),transparent_38%),linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:auto,72px_72px,72px_72px]"
     />
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/70 to-transparent"
     />
 
-    <div className="relative mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl content-center items-center gap-10 px-6 pb-14 pt-10 sm:px-10 lg:grid-cols-[1fr_auto] lg:gap-14 lg:px-14 lg:py-12">
+    <div className="relative mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl content-center items-center gap-10 px-6 pb-14 pt-10 sm:px-10 lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.72fr)] lg:gap-14 lg:px-14 lg:py-12">
       {/* Left side: introduction */}
       <motion.div
         className="relative z-10 flex w-full flex-col items-start gap-6 sm:gap-7"
@@ -115,45 +58,8 @@ const HeroSection = () => (
           <span>PORTFOLIO</span>
         </div>
 
-        <motion.h1
-          aria-label="Chhatra Raj Neupane"
-          className="m-0 font-black uppercase leading-[0.9] tracking-[-0.055em]"
-          style={{
-            fontSize: "clamp(2.25rem, 5.5vw, 4.5rem)",
-            perspective: 1000,
-            transformStyle: "preserve-3d",
-          }}
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: {},
-            visible: {
-              transition: { delayChildren: 0.35, staggerChildren: 0.12 },
-            },
-          }}
-        >
-          <span className="block whitespace-nowrap text-white">
-            {["CHHATRA", "RAJ"].map((word) => (
-              <motion.span
-                key={word}
-                aria-hidden="true"
-                className="mr-[0.16em] inline-block"
-                style={{ transformOrigin: "50% 100%" }}
-                variants={nameVariants}
-              >
-                <ScrambleText text={word} />
-              </motion.span>
-            ))}
-          </span>
-          <motion.span
-            aria-hidden="true"
-            className="block whitespace-nowrap bg-gradient-to-r from-orange-300 via-orange-500 to-amber-400 bg-clip-text text-transparent"
-            style={{ transformOrigin: "50% 100%" }}
-            variants={nameVariants}
-          >
-            <ScrambleText text="NEUPANE" />
-          </motion.span>
-        </motion.h1>
+       <AnimatedName />
+  
 
         <p className="max-w-lg text-base leading-7 text-gray-400 sm:text-lg sm:leading-8">
         I'm a Backend and Full-Stack AI Engineer focused on crafting clean APIs, scalable architectures, and intelligent applications. I combine modern web technologies with practical AI workflows to build fast, reliable software that solves real-world problems.
@@ -243,39 +149,62 @@ const HeroSection = () => (
         </nav>
       </motion.div>
 
-      {/* Right side: profile (shown on top on mobile) */}
+      {/* Right side: portrait feature */}
       <motion.aside
         aria-label="Profile"
-        className="order-first flex flex-col items-start gap-5 justify-self-start lg:order-none lg:items-center lg:justify-self-end lg:rounded-xl lg:border lg:border-white/10 lg:bg-white/[0.02] lg:p-8"
-        initial={{ opacity: 0, y: 15 }}
+        className="order-last mx-auto w-full max-w-[23rem] justify-self-center py-4 lg:order-none lg:justify-self-end"
+        initial={{ opacity: 0, y: 18, scale: 0.98 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.5, ease: "easeOut" }}
+        transition={{ duration: 0.75, delay: 0.4, ease: "easeOut" }}
       >
-        <div className="flex items-center gap-5 lg:flex-col lg:text-center">
-          <img
-            src="/profile2(2).jpg"
-            alt="Chhatra Raj Neupane on his motorcycle"
-            width={112}
-            height={112}
-            className="h-14 w-14 rounded-full border border-purple-400/15 object-cover object-[center_45%] shadow-lg shadow-black/30 lg:h-28 lg:w-28"
-            loading="eager"
+        <div className="relative mx-auto aspect-square w-full">
+          <div
+            aria-hidden="true"
+            className="absolute inset-[8%] rounded-full bg-orange-500/[0.14] blur-3xl"
           />
-          <div className="flex flex-col gap-1">
-            {/* <span className="text-sm font-medium tracking-wide text-white lg:text-base">
-              Chhatra Raj Neupane
-            </span> */}
-            <span className="font-medium text-[10px] tracking-[0.15em] text-gray-450 sm:text-xs ">
-              COMPUTER ENGINEER
-            </span>
+          <div
+            aria-hidden="true"
+            className="absolute inset-1 rounded-full border border-orange-300/25"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-3 rounded-full border border-dashed border-white/10"
+          />
+          <div className="absolute inset-[7%] overflow-hidden rounded-full border border-white/10 bg-[#111] shadow-2xl shadow-black/50">
+            <img
+              src="/profile2(2).jpg"
+              alt="Chhatra Raj Neupane on his motorcycle"
+              width={720}
+              height={960}
+              className="h-full w-full object-cover object-[center_40%] saturate-[0.82] transition duration-700 ease-out hover:scale-[1.04] hover:saturate-100"
+              loading="eager"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/10"
+            />
+            <div className="absolute inset-x-0 bottom-0 px-5 pb-[14%] text-center sm:px-7">
+              <p className="m-0 font-mono text-[11px] tracking-[0.2em] text-white sm:text-[10px]">
+                Computer Engineer
+              </p>
+              
+            </div>
           </div>
-        </div>
-
-        <div className="flex w-fit items-center gap-3 rounded-full border border-emerald-400/20 bg-emerald-300/[0.06] px-4 py-2.5 font-mono text-[10px] tracking-[0.13em] text-emerald-200 sm:text-xs">
-          <span className="relative flex h-2 w-2" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-          </span>
-          <span>OPEN TO BACKEND ROLES</span>
+          <span
+            aria-hidden="true"
+            className="absolute right-[13%] top-[12%] h-2.5 w-2.5 rounded-full border-2 border-[#080808] bg-orange-400 shadow-[0_0_14px_rgba(251,146,60,0.7)]"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute bottom-[14%] left-[8%] h-1.5 w-1.5 rounded-full bg-white/70"
+          />
+          <div className="absolute bottom-[4%] right-0 flex items-center gap-2 rounded-full border border-emerald-400/20 bg-[#080808]/90 px-3 py-2 font-mono text-[9px] tracking-[0.12em] text-emerald-200 shadow-lg shadow-black/30 backdrop-blur-md sm:text-[10px]">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-emerald-400 opacity-60" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-300" />
+            </span>
+            AVAILABLE FOR WORK
+          </div>
         </div>
       </motion.aside>
     </div>
