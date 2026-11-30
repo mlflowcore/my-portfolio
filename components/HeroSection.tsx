@@ -103,9 +103,10 @@ const HeroSection = () => (
           </motion.a>
 
           <motion.a
-            href="/chhatra_neupane_resume.pdf"
-            download
-            aria-label="Download CV"
+            // href="/chhatra_neupane_resume.pdf"
+            href="#contact"
+            Lets connect
+            aria-label="Let's connect"
             initial="rest"
             whileHover="hover"
             whileTap={{ scale: 0.98 }}
@@ -129,7 +130,7 @@ const HeroSection = () => (
                 d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
               />
             </svg>
-            <AnimatedButtonLabel text="DOWNLOAD CV" />
+            <AnimatedButtonLabel text="LET'S CONNECT" />
           </motion.a>
         </motion.div>
 
@@ -137,7 +138,7 @@ const HeroSection = () => (
           aria-label="Main sections"
           className="flex flex-wrap gap-x-6 gap-y-2 pt-2 font-mono text-[10px] tracking-[0.15em] text-gray-500 sm:text-xs"
         >
-          {[ "projects", "skills", "contact"].map((section) => (
+          {[ "projects", "skills"].map((section) => (
             <a
               key={section}
               className="py-1.5 uppercase transition-colors hover:text-orange-300"
