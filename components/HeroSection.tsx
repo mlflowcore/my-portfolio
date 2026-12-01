@@ -103,19 +103,18 @@ const HeroSection = () => (
           </motion.a>
 
           <motion.a
-            // href="/chhatra_neupane_resume.pdf"
-            href="#contact"
-            Lets connect
-            aria-label="Let's connect"
-            initial="rest"
-            whileHover="hover"
-            whileTap={{ scale: 0.98 }}
-            className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-md border border-white/20 bg-white/[0.03] px-5 font-mono text-xs tracking-[0.14em] text-gray-300 backdrop-blur-sm transition-colors duration-300 hover:bg-white/[0.08] hover:text-white"
-            variants={{
-              rest: { y: 0, borderColor: "rgba(255,255,255,0.2)" },
-              hover: { y: -2, borderColor: "rgba(255,255,255,0.8)" },
-            }}
-          >
+  // href="/chhatra_neupane_resume.pdf"
+  href="#contact"
+  aria-label="Let's connect"
+  initial="rest"
+  whileHover="hover"
+  whileTap={{ scale: 0.98 }}
+  className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-md border border-white/20 bg-white/[0.03] px-5 font-mono text-xs tracking-[0.14em] text-gray-300 backdrop-blur-sm transition-colors duration-300 hover:bg-white/[0.08] hover:text-white"
+  variants={{
+    rest: { y: 0, borderColor: "rgba(255,255,255,0.2)" },
+    hover: { y: -2, borderColor: "rgba(255,255,255,0.8)" },
+  }}
+>
             <svg
               aria-hidden="true"
               className="h-4 w-4"
