@@ -104,6 +104,9 @@ const SkillsSection = () => (
           I engineer systems from the foundation focusing on scalable backend architecture, strict data integrity, clear APIs, reliable data flows, and maintainable
           architecture
           and fault-tolerant design backed by clean code and thorough testing.
+        </p>  <br />
+        <p className="text-sm leading-7 text-gray-400 sm:text-base sm:leading-8">
+          I ship production grade systems, reliable workflows, and the core infrastructure that powers them moving from fragile prototypes to software built to scale.
         </p>
       </motion.div>
     </div>
